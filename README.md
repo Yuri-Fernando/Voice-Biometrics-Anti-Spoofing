@@ -2,7 +2,7 @@
 
 ### Python · PyTorch · librosa · scikit-learn · FastAPI · Jupyter
 
-![dataset](https://img.shields.io/badge/dataset-sint%C3%A9tico-2a78d6) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![dataset](https://img.shields.io/badge/dataset-sint%C3%A9tico-2a78d6) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 *Voice Biometrics & Anti-Spoofing.*
 
@@ -868,4 +868,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor. (A versão anterior deste README citava "MIT License", mas não há arquivo `LICENSE` no repositório.)
+MIT — ver [LICENSE](LICENSE).
