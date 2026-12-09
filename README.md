@@ -1,4 +1,10 @@
-# Speech AI System — Voice Biometrics & Anti-Spoofing
+# 🎙️ Speech AI System — biometria de voz e anti-spoofing, do áudio bruto à verificação de locutor via API
+
+### Python · PyTorch · librosa · scikit-learn · FastAPI · Jupyter
+
+![dataset](https://img.shields.io/badge/dataset-sint%C3%A9tico-2a78d6) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+
+*Voice Biometrics & Anti-Spoofing.*
 
 Sistema de Inteligência Artificial para **processamento de áudio, detecção de spoofing de voz e análise biométrica de locutores**, desenvolvido com Deep Learning em PyTorch.
 
@@ -30,7 +36,7 @@ A versão concluída utiliza um **dataset sintético controlado**, destinado à 
 
 ---
 
-## Sobre o projeto
+## Descrição / Contexto
 
 O sistema responde a duas perguntas principais:
 
@@ -43,7 +49,7 @@ O projeto explora aplicações de IA relacionadas a **Voice Biometrics, Anti-Spo
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
 ### Anti-Spoofing
 
@@ -87,7 +93,7 @@ Processamento de áudios com múltiplos locutores para:
 
 ---
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                      ┌─────────────────────┐
@@ -168,7 +174,7 @@ Essa sequência está implementada entre os módulos de preprocessing, features,
 
 ---
 
-## Tecnologias utilizadas
+## 🛠️ Tecnologias
 
 ### Linguagem
 
@@ -239,7 +245,7 @@ Entretanto, a separação entre as classes é artificial e não representa a com
 
 ---
 
-## Resultados Atuais
+## 📊 Resultados Atuais
 
 Com o dataset sintético, o sistema apresenta:
 
@@ -548,7 +554,7 @@ curl -X POST http://localhost:8000/extract-features \
 
 ---
 
-## Como Executar
+## ▶️ Como rodar localmente
 
 ### Requisitos
 
@@ -645,7 +651,7 @@ O arquivo `config.json` utiliza parâmetros como:
 
 ---
 
-## Estrutura do Projeto
+## 📁 Estrutura do repositório
 
 ```text
 Speech AI System/
@@ -678,6 +684,17 @@ Speech AI System/
 │
 └── results/
 ```
+
+Arquivos versionados além dos listados acima: [`pipeline.ipynb`](pipeline.ipynb), [`execute.py`](execute.py), [`run_pipeline.py`](run_pipeline.py), [`EXPLICACAO_PROJETO.md`](EXPLICACAO_PROJETO.md), [`RESUMO_VISUAL.md`](RESUMO_VISUAL.md) e, em `models/`, `anti_spoof_model.pt`, `best_model.pt` e `config.json`. As pastas `data/` e `results/` não são versionadas.
+
+## 📚 Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [`DOCUMENTACAO.md`](DOCUMENTACAO.md) | documentação técnica do pipeline |
+| [`EXPLICACAO_PROJETO.md`](EXPLICACAO_PROJETO.md) | explicação do projeto |
+| [`RESUMO_VISUAL.md`](RESUMO_VISUAL.md) | resumo visual |
+| [`notebook_demo.ipynb`](notebook_demo.ipynb) · [`pipeline.ipynb`](pipeline.ipynb) | notebooks de demonstração e pipeline |
 
 ---
 
@@ -716,7 +733,7 @@ Responsável pela segmentação de múltiplos locutores.
 
 ---
 
-## Casos de Uso
+## 🚀 Aplicações — Casos de Uso
 
 O projeto pode servir como base experimental para:
 
@@ -732,7 +749,7 @@ Esses cenários representam possibilidades de aplicação do pipeline, e não va
 
 ---
 
-## Limitações Atuais
+## ⚠️ Limitações Atuais
 
 ### Dataset
 
@@ -773,7 +790,15 @@ Outras bases de referência:
 
 ---
 
-## Próximas Melhorias
+## 🗺️ Roadmap
+
+**F0 — Pipeline completo em dataset sintético** ✅ Concluída — pré-processamento, features, anti-spoofing, verificação, diarização, treino/inferência e API FastAPI.
+
+**F1 — Validação com dataset real (ASVspoof 2019)** ⏳ Planejada — descrita em "Dataset Real — Próxima Validação".
+
+**F2 — Próximas melhorias** ⏳ Planejada — itens abaixo.
+
+### 🔮 Próximas Melhorias
 
 * Fine-tuning com modelos pré-treinados;
 * Transfer Learning;
@@ -816,24 +841,31 @@ Outras bases de referência:
 
 ---
 
-## Licença
-
-MIT License.
-
----
-
-## Autor
-
-**Yuri Fernando Dubbern**
-
-AI/ML Engineer · Generative AI · Machine Learning · Data Science · Signal Processing
-
-[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
-
----
-
 ## Observação Final
 
 O projeto está **concluído em sua versão atual**, com pipeline funcional e documentação técnica. A próxima etapa não é completar a arquitetura básica, mas **avaliar a generalização do sistema com datasets reais de voz e ataques de spoofing**, especialmente ASVspoof 2019.
 
 Essa distinção é importante: o projeto já demonstra engenharia de **Speech AI + Deep Learning + Biometrics + API**, enquanto a validação em dados reais representa uma evolução experimental natural.
+
+---
+
+## Status
+
+🟢 **Concluído na versão atual** — pipeline funcional validado apenas em dataset sintético controlado; a avaliação com dados reais (ASVspoof 2019) é a próxima etapa.
+
+---
+
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor. (A versão anterior deste README citava "MIT License", mas não há arquivo `LICENSE` no repositório.)
