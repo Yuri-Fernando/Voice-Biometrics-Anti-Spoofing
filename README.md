@@ -95,45 +95,20 @@ Processamento de áudios com múltiplos locutores para:
 
 ## 🏗️ Arquitetura
 
-```text
-                     ┌─────────────────────┐
-                     │     Audio Input     │
-                     │ WAV / MP3 / Audio   │
-                     └──────────┬──────────┘
-                                │
-                                ▼
-                     ┌─────────────────────┐
-                     │ Audio Preprocessing │
-                     │ Normalize / VAD     │
-                     │ Augmentation        │
-                     └──────────┬──────────┘
-                                │
-                                ▼
-                     ┌─────────────────────┐
-                     │ Feature Extraction  │
-                     │ Mel / MFCC / Spec   │
-                     └──────────┬──────────┘
-                                │
-                    ┌───────────┴───────────┐
-                    ▼                       ▼
-          ┌──────────────────┐    ┌──────────────────┐
-          │ Anti-Spoof Model │    │ Speaker Model    │
-          │ CNN / ResNet     │    │ Embeddings       │
-          │ LSTM             │    │ 256 dimensions   │
-          └────────┬─────────┘    └────────┬─────────┘
-                   │                       │
-                   ▼                       ▼
-          ┌──────────────────┐    ┌──────────────────┐
-          │ Real / Fake      │    │ Speaker Analysis │
-          │ + Confidence     │    │ / Verification   │
-          └──────────────────┘    └──────────────────┘
-                   │                       │
-                   └───────────┬───────────┘
-                               ▼
-                    ┌──────────────────────┐
-                    │ API / Python /       │
-                    │ Notebook / Inference │
-                    └──────────────────────┘
+```mermaid
+flowchart TB
+    inp["Audio Input<br/>WAV / MP3 / Audio"] --> pre["Audio Preprocessing<br/>Normalize / VAD / Augmentation"]
+    pre --> feat["Feature Extraction<br/>Mel / MFCC / Spec"]
+    subgraph modelos["Modelos"]
+        spoof["Anti-Spoof Model<br/>CNN / ResNet / LSTM"]
+        spk["Speaker Model<br/>Embeddings 256 dimensions"]
+    end
+    feat --> spoof
+    feat --> spk
+    spoof --> rf["Real / Fake<br/>+ Confidence"]
+    spk --> sa["Speaker Analysis<br/>/ Verification"]
+    rf --> api["API / Python /<br/>Notebook / Inference"]
+    sa --> api
 ```
 
 ---
@@ -142,32 +117,22 @@ Processamento de áudios com múltiplos locutores para:
 
 O fluxo completo de processamento é:
 
-```text
-1. Carregamento do áudio
-        ↓
-2. Normalização
-        ↓
-3. Data Augmentation (opcional)
-        ↓
-4. Extração de features
-        ↓
-5. Normalização das features
-        ↓
-6. Construção do Dataset
-        ↓
-7. Batch / DataLoader
-        ↓
-8. Forward Pass
-        ↓
-9. Loss + Otimização
-        ↓
-10. Validação
-        ↓
-11. Métricas
-        ↓
-12. Salvamento do modelo
-        ↓
-13. Inferência via Python ou API
+```mermaid
+flowchart TB
+    n1["1. Carregamento do áudio"]
+    n2["2. Normalização"]
+    n3["3. Data Augmentation (opcional)"]
+    n4["4. Extração de features"]
+    n5["5. Normalização das features"]
+    n6["6. Construção do Dataset"]
+    n7["7. Batch / DataLoader"]
+    n8["8. Forward Pass"]
+    n9["9. Loss + Otimização"]
+    n10["10. Validação"]
+    n11["11. Métricas"]
+    n12["12. Salvamento do modelo"]
+    n13["13. Inferência via Python ou API"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12 --> n13
 ```
 
 Essa sequência está implementada entre os módulos de preprocessing, features, dataset, training, evaluation e inference.
@@ -316,50 +281,36 @@ features = extractor.extract_combined_features(
 
 Modelo principal para classificação de áudio real/fake:
 
-```text
-Input
-(1, 128, T)
-    ↓
-Conv1D(1, 32)
-    ↓
-ReLU + MaxPool + BatchNorm
-    ↓
-Conv1D(32, 64)
-    ↓
-ReLU + MaxPool + BatchNorm
-    ↓
-Conv1D(64, 128)
-    ↓
-ReLU + MaxPool + BatchNorm
-    ↓
-AdaptiveAvgPool
-    ↓
-Linear(128, 64)
-    ↓
-ReLU + Dropout
-    ↓
-Linear(64, 2)
-    ↓
-REAL / FAKE
+```mermaid
+flowchart TB
+    n1["Input<br/>(1, 128, T)"]
+    n2["Conv1D(1, 32)"]
+    n3["ReLU + MaxPool + BatchNorm"]
+    n4["Conv1D(32, 64)"]
+    n5["ReLU + MaxPool + BatchNorm"]
+    n6["Conv1D(64, 128)"]
+    n7["ReLU + MaxPool + BatchNorm"]
+    n8["AdaptiveAvgPool"]
+    n9["Linear(128, 64)"]
+    n10["ReLU + Dropout"]
+    n11["Linear(64, 2)"]
+    n12["REAL / FAKE"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12
 ```
 
 ### SpeakerEmbedding
 
 Modelo para geração de embeddings:
 
-```text
-Input
-(1, 128, T)
-    ↓
-Convolutional Blocks
-    ↓
-AdaptiveAvgPool
-    ↓
-Linear(128, 256)
-    ↓
-L2 Normalize
-    ↓
-256-dimensional embedding
+```mermaid
+flowchart TB
+    n1["Input<br/>(1, 128, T)"]
+    n2["Convolutional Blocks"]
+    n3["AdaptiveAvgPool"]
+    n4["Linear(128, 256)"]
+    n5["L2 Normalize"]
+    n6["256-dimensional embedding"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 ### Modelos disponíveis
