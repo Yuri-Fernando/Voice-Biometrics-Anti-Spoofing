@@ -96,15 +96,11 @@ Processamento de áudios com múltiplos locutores para:
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart TB
+flowchart LR
     inp["Audio Input<br/>WAV / MP3 / Audio"] --> pre["Audio Preprocessing<br/>Normalize / VAD / Augmentation"]
     pre --> feat["Feature Extraction<br/>Mel / MFCC / Spec"]
-    subgraph modelos["Modelos"]
-        spoof["Anti-Spoof Model<br/>CNN / ResNet / LSTM"]
-        spk["Speaker Model<br/>Embeddings 256 dimensions"]
-    end
-    feat --> spoof
-    feat --> spk
+    feat --> spoof["Anti-Spoof Model<br/>CNN / ResNet / LSTM"]
+    feat --> spk["Speaker Model<br/>Embeddings 256 dimensions"]
     spoof --> rf["Real / Fake<br/>+ Confidence"]
     spk --> sa["Speaker Analysis<br/>/ Verification"]
     rf --> api["API / Python /<br/>Notebook / Inference"]
@@ -119,20 +115,23 @@ O fluxo completo de processamento é:
 
 ```mermaid
 flowchart TB
-    n1["1. Carregamento do áudio"]
-    n2["2. Normalização"]
-    n3["3. Data Augmentation (opcional)"]
-    n4["4. Extração de features"]
-    n5["5. Normalização das features"]
-    n6["6. Construção do Dataset"]
-    n7["7. Batch / DataLoader"]
-    n8["8. Forward Pass"]
-    n9["9. Loss + Otimização"]
-    n10["10. Validação"]
-    n11["11. Métricas"]
-    n12["12. Salvamento do modelo"]
-    n13["13. Inferência via Python ou API"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12 --> n13
+    subgraph R1[" "]
+        direction LR
+        n1["1. Carregamento do áudio"] --> n2["2. Normalização"] --> n3["3. Data Augmentation (opcional)"] --> n4["4. Extração de features"] --> n5["5. Normalização das features"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n6["6. Construção do Dataset"] --> n7["7. Batch / DataLoader"] --> n8["8. Forward Pass"] --> n9["9. Loss + Otimização"]
+    end
+    subgraph R3[" "]
+        direction LR
+        n10["10. Validação"] --> n11["11. Métricas"] --> n12["12. Salvamento do modelo"] --> n13["13. Inferência via Python ou API"]
+    end
+    R1 --> R2
+    R2 --> R3
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
+    style R3 fill:none,stroke:none
 ```
 
 Essa sequência está implementada entre os módulos de preprocessing, features, dataset, training, evaluation e inference.
@@ -283,19 +282,23 @@ Modelo principal para classificação de áudio real/fake:
 
 ```mermaid
 flowchart TB
-    n1["Input<br/>(1, 128, T)"]
-    n2["Conv1D(1, 32)"]
-    n3["ReLU + MaxPool + BatchNorm"]
-    n4["Conv1D(32, 64)"]
-    n5["ReLU + MaxPool + BatchNorm"]
-    n6["Conv1D(64, 128)"]
-    n7["ReLU + MaxPool + BatchNorm"]
-    n8["AdaptiveAvgPool"]
-    n9["Linear(128, 64)"]
-    n10["ReLU + Dropout"]
-    n11["Linear(64, 2)"]
-    n12["REAL / FAKE"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12
+    subgraph R1[" "]
+        direction LR
+        n1["Input<br/>(1, 128, T)"] --> n2["Conv1D(1, 32)"] --> n3["ReLU + MaxPool + BatchNorm"] --> n4["Conv1D(32, 64)"]
+    end
+    subgraph R2[" "]
+        direction LR
+        n5["ReLU + MaxPool + BatchNorm"] --> n6["Conv1D(64, 128)"] --> n7["ReLU + MaxPool + BatchNorm"] --> n8["AdaptiveAvgPool"]
+    end
+    subgraph R3[" "]
+        direction LR
+        n9["Linear(128, 64)"] --> n10["ReLU + Dropout"] --> n11["Linear(64, 2)"] --> n12["REAL / FAKE"]
+    end
+    R1 --> R2
+    R2 --> R3
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
+    style R3 fill:none,stroke:none
 ```
 
 ### SpeakerEmbedding
@@ -303,14 +306,8 @@ flowchart TB
 Modelo para geração de embeddings:
 
 ```mermaid
-flowchart TB
-    n1["Input<br/>(1, 128, T)"]
-    n2["Convolutional Blocks"]
-    n3["AdaptiveAvgPool"]
-    n4["Linear(128, 256)"]
-    n5["L2 Normalize"]
-    n6["256-dimensional embedding"]
-    n1 --> n2 --> n3 --> n4 --> n5 --> n6
+flowchart LR
+    n1["Input<br/>(1, 128, T)"] --> n2["Convolutional Blocks"] --> n3["AdaptiveAvgPool"] --> n4["Linear(128, 256)"] --> n5["L2 Normalize"] --> n6["256-dimensional embedding"]
 ```
 
 ### Modelos disponíveis
@@ -605,38 +602,22 @@ O arquivo `config.json` utiliza parâmetros como:
 ## 📁 Estrutura do repositório
 
 ```text
-Speech AI System/
-│
+Voice-Biometrics-Anti-Spoofing/
 ├── src/
-│   ├── main.py
-│   ├── train.py
-│   ├── predict.py
-│   ├── preprocessing.py
-│   ├── features.py
-│   ├── models.py
-│   ├── dataset.py
-│   ├── training.py
-│   ├── evaluation.py
-│   ├── diarization.py
-│   └── __init__.py
-│
-├── api/
-│   └── main.py
-│
-├── notebook_demo.ipynb
-├── DOCUMENTACAO.md
-├── requirements.txt
-├── README.md
-│
-├── data/
-│   └── raw/
-│
-├── models/
-│
-└── results/
+│   ├── main.py · predict.py  # entrada e inferência
+│   ├── preprocessing.py · features.py · dataset.py  # áudio, features e dados
+│   ├── models.py           # arquiteturas dos modelos
+│   ├── train.py · training.py · evaluation.py  # treino e avaliação
+│   └── diarization.py      # separação de locutores
+├── api/                    # main.py: API de inferência
+├── models/                 # anti_spoof_model.pt, best_model.pt e config.json
+├── pipeline.ipynb · notebook_demo.ipynb  # notebooks
+├── execute.py · run_pipeline.py  # execução por linha de comando
+├── DOCUMENTACAO.md · EXPLICACAO_PROJETO.md · RESUMO_VISUAL.md  # documentação
+└── requirements.txt · LICENSE · README.md
 ```
 
-Arquivos versionados além dos listados acima: [`pipeline.ipynb`](pipeline.ipynb), [`execute.py`](execute.py), [`run_pipeline.py`](run_pipeline.py), [`EXPLICACAO_PROJETO.md`](EXPLICACAO_PROJETO.md), [`RESUMO_VISUAL.md`](RESUMO_VISUAL.md) e, em `models/`, `anti_spoof_model.pt`, `best_model.pt` e `config.json`. As pastas `data/` e `results/` não são versionadas.
+Não versionado (ver [`.gitignore`](.gitignore)): `data/`, `results/`, `.env`, caches e ambientes virtuais.
 
 ## 📚 Documentação
 
