@@ -604,15 +604,15 @@ O arquivo `config.json` utiliza parâmetros como:
 ```text
 Voice-Biometrics-Anti-Spoofing/
 ├── src/
-│   ├── main.py · predict.py  # entrada e inferência
+│   ├── main.py · predict.py                    # entrada e inferência
 │   ├── preprocessing.py · features.py · dataset.py  # áudio, features e dados
-│   ├── models.py           # arquiteturas dos modelos
+│   ├── models.py                               # arquiteturas dos modelos
 │   ├── train.py · training.py · evaluation.py  # treino e avaliação
-│   └── diarization.py      # separação de locutores
-├── api/                    # main.py: API de inferência
-├── models/                 # anti_spoof_model.pt, best_model.pt e config.json
-├── pipeline.ipynb · notebook_demo.ipynb  # notebooks
-├── execute.py · run_pipeline.py  # execução por linha de comando
+│   └── diarization.py                          # separação de locutores
+├── api/                                        # main.py: API de inferência
+├── models/                                     # anti_spoof_model.pt, best_model.pt e config.json
+├── pipeline.ipynb · notebook_demo.ipynb        # notebooks
+├── execute.py · run_pipeline.py                # execução por linha de comando
 ├── DOCUMENTACAO.md · EXPLICACAO_PROJETO.md · RESUMO_VISUAL.md  # documentação
 └── requirements.txt · LICENSE · README.md
 ```
